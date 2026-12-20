@@ -1,0 +1,28 @@
+# Hackathon dataset & ALL files/models made from it (Data Guide p. 16 - NEVER commit!)
+statement_5/
+data/
+artifacts/
+outputs/
+models/*.joblib
+models/*.pkl
+*.parquet
+*.csv
+
+# Secrets & environment
+.env
+.env.*
+*.key
+
+# Python virtual environment & cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS / logs
+*.log
+.DS_Store
+Thumbs.db
