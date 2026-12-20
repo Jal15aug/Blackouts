@@ -1,0 +1,315 @@
+{
+  "selected_model": "Random Forest",
+  "selection_criterion": "lowest 5-fold GroupKFold (cons_code) CV WAPE on train/",
+  "trained_at_utc": "2026-12-20T18:10:59.639708+00:00",
+  "data_summary": {
+    "train_rows_raw": 8308,
+    "train_rows_used": 8306,
+    "train_exact_dups_dropped": 2,
+    "train_consumers": 770,
+    "val_rows": 1800,
+    "val_consumers": 166,
+    "test_rows": 1761,
+    "test_consumers": 164,
+    "test_missing_pstng_dates": 2,
+    "test_distinct_keys": 1732
+  },
+  "models": [
+    {
+      "name": "Baseline: Train Mean",
+      "kind": "baseline",
+      "params": {
+        "constant_value": 67.1031
+      },
+      "cv_metrics": {
+        "wape": 1.4417446070996118,
+        "wape_pct": 144.17446070996118,
+        "mae": 96.74552237295468,
+        "rmse": 131.15478896236817,
+        "r2": 0.0,
+        "active_rows": 2476,
+        "active_mae": 166.54171121212957,
+        "active_wape_pct": 73.98423677545601,
+        "zero_rows": 5830,
+        "zero_mae": 67.10309294485913
+      },
+      "val_metrics": {
+        "wape": 1.4413399126649302,
+        "wape_pct": 144.133991266493,
+        "mae": 94.474170012307,
+        "rmse": 126.0407245599742,
+        "r2": -0.00015262767320622928,
+        "active_rows": 537,
+        "active_mae": 158.84971998658392,
+        "active_wape_pct": 72.30054350472189,
+        "zero_rows": 1263,
+        "zero_mae": 67.10309294485913
+      }
+    },
+    {
+      "name": "Baseline: Export Only",
+      "kind": "baseline",
+      "params": {
+        "rule": "pred = tot_exp_units_kwh"
+      },
+      "cv_metrics": {
+        "wape": 0.4374274759598534,
+        "wape_pct": 43.742747595985335,
+        "mae": 29.35273657596918,
+        "rmse": 71.13967819212817,
+        "r2": 0.7057913165398089,
+        "active_rows": 2476,
+        "active_mae": 97.00579563812602,
+        "active_wape_pct": 43.09370728118173,
+        "zero_rows": 5830,
+        "zero_mae": 0.6204939965694682
+      },
+      "val_metrics": {
+        "wape": 0.44327954899916444,
+        "wape_pct": 44.32795489991644,
+        "mae": 29.055233333333334,
+        "rmse": 73.78230870759074,
+        "r2": 0.6572724793993538,
+        "active_rows": 537,
+        "active_mae": 94.34854748603351,
+        "active_wape_pct": 42.9427968944321,
+        "zero_rows": 1263,
+        "zero_mae": 1.2939429928741093
+      }
+    },
+    {
+      "name": "Baseline: Static 100/kWp",
+      "kind": "baseline",
+      "params": {
+        "rule": "100 kWh/kWp/mo * sol_inst_pack if pstng_date >= net_sol_met_date else 0"
+      },
+      "cv_metrics": {
+        "wape": 1.321421719590822,
+        "wape_pct": 132.1421719590822,
+        "mae": 88.67148446905853,
+        "rmse": 1351.6164278162205,
+        "r2": -105.20344813853193,
+        "active_rows": 2476,
+        "active_mae": 228.8396001615509,
+        "active_wape_pct": 101.6593563181773,
+        "zero_rows": 5830,
+        "zero_mae": 29.14210977701544
+      },
+      "val_metrics": {
+        "wape": 0.7981472404524959,
+        "wape_pct": 79.81472404524959,
+        "mae": 52.315416666666664,
+        "rmse": 118.7958242861816,
+        "r2": 0.11152165179147899,
+        "active_rows": 537,
+        "active_mae": 131.15595903165735,
+        "active_wape_pct": 59.695711913579366,
+        "zero_rows": 1263,
+        "zero_mae": 18.79414093428345
+      }
+    },
+    {
+      "name": "Random Forest",
+      "kind": "model",
+      "params": {
+        "n_estimators": 250,
+        "max_depth": null,
+        "min_samples_leaf": 2,
+        "max_features": 0.5
+      },
+      "cv_metrics": {
+        "wape": 0.13117659929422423,
+        "wape_pct": 13.117659929422423,
+        "mae": 8.802355534630872,
+        "rmse": 34.421642383935996,
+        "r2": 0.931119725271027,
+        "active_rows": 2476,
+        "active_mae": 26.996431678717887,
+        "active_wape_pct": 11.992853795447356,
+        "zero_rows": 5830,
+        "zero_mae": 1.0753345170048934
+      },
+      "val_metrics": {
+        "wape": 0.185937715102221,
+        "wape_pct": 18.5937715102221,
+        "mae": 12.18748690292516,
+        "rmse": 49.69383026617973,
+        "r2": 0.8445289818599478,
+        "active_rows": 537,
+        "active_mae": 34.50884720011521,
+        "active_wape_pct": 15.706722105021356,
+        "zero_rows": 1263,
+        "zero_mae": 2.6969322872552803
+      }
+    },
+    {
+      "name": "Gradient Boosting",
+      "kind": "model",
+      "params": {
+        "n_estimators": 250,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_samples_leaf": 5,
+        "subsample": 0.85,
+        "loss": "huber"
+      },
+      "cv_metrics": {
+        "wape": 0.1338612640896511,
+        "wape_pct": 13.38612640896511,
+        "mae": 8.982504845924193,
+        "rmse": 34.75922937291,
+        "r2": 0.929762026501509,
+        "active_rows": 2476,
+        "active_mae": 27.51267162532486,
+        "active_wape_pct": 12.222187445046227,
+        "zero_rows": 5830,
+        "zero_mae": 1.1127461931289886
+      },
+      "val_metrics": {
+        "wape": 0.18603489941898269,
+        "wape_pct": 18.603489941898268,
+        "mae": 12.193856953170489,
+        "rmse": 50.10361651764246,
+        "r2": 0.8419543134049121,
+        "active_rows": 537,
+        "active_mae": 35.050956695436476,
+        "active_wape_pct": 15.95346356074509,
+        "zero_rows": 1263,
+        "zero_mae": 2.475517632824617
+      }
+    },
+    {
+      "name": "Two-Stage Gradient Boosting",
+      "kind": "model",
+      "params": {
+        "clf": {
+          "n_estimators": 150,
+          "learning_rate": 0.06,
+          "max_depth": 3,
+          "min_samples_leaf": 5,
+          "subsample": 0.85
+        },
+        "reg": {
+          "n_estimators": 220,
+          "learning_rate": 0.05,
+          "max_depth": 4,
+          "min_samples_leaf": 5,
+          "subsample": 0.85,
+          "loss": "absolute_error"
+        }
+      },
+      "cv_metrics": {
+        "wape": 0.13337741520578242,
+        "wape_pct": 13.337741520578241,
+        "mae": 8.950037089298688,
+        "rmse": 34.77069535171232,
+        "r2": 0.929715680252806,
+        "active_rows": 2476,
+        "active_mae": 27.73651662906013,
+        "active_wape_pct": 12.321628009435884,
+        "zero_rows": 5830,
+        "zero_mae": 0.9714224511427149
+      },
+      "val_metrics": {
+        "wape": 0.172863499754488,
+        "wape_pct": 17.2863499754488,
+        "mae": 11.330523439493767,
+        "rmse": 47.5926388802823,
+        "r2": 0.8573985078551339,
+        "active_rows": 537,
+        "active_mae": 33.26037200646773,
+        "active_wape_pct": 15.13847788614266,
+        "zero_rows": 1263,
+        "zero_mae": 2.0064310559110132
+      }
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "tot_exp_units_kwh",
+      "importance": 0.3923
+    },
+    {
+      "feature": "log_exp_kwh",
+      "importance": 0.33605
+    },
+    {
+      "feature": "exp_per_sanc_load",
+      "importance": 0.07073
+    },
+    {
+      "feature": "exp_per_bill_load",
+      "importance": 0.05182
+    },
+    {
+      "feature": "exp_vs_cons_max",
+      "importance": 0.01782
+    },
+    {
+      "feature": "cons_exp_max",
+      "importance": 0.01738
+    },
+    {
+      "feature": "tot_imp_units_kwh",
+      "importance": 0.01595
+    },
+    {
+      "feature": "log_imp_kwh",
+      "importance": 0.01582
+    },
+    {
+      "feature": "exp_to_imp_ratio",
+      "importance": 0.00984
+    },
+    {
+      "feature": "cons_imp_max",
+      "importance": 0.00667
+    },
+    {
+      "feature": "days_since_gen_meter",
+      "importance": 0.005
+    },
+    {
+      "feature": "pstng_dayofyear",
+      "importance": 0.00493
+    },
+    {
+      "feature": "imp_drop_from_presolar",
+      "importance": 0.00412
+    },
+    {
+      "feature": "cons_presolar_imp_mean",
+      "importance": 0.00406
+    },
+    {
+      "feature": "sol_inst_pack_clean",
+      "importance": 0.00384
+    },
+    {
+      "feature": "net_imp_minus_exp",
+      "importance": 0.00382
+    },
+    {
+      "feature": "bill_load",
+      "importance": 0.00288
+    },
+    {
+      "feature": "net_cons_proxy_diff",
+      "importance": 0.00274
+    },
+    {
+      "feature": "cons_presolar_imp_median",
+      "importance": 0.0026
+    },
+    {
+      "feature": "is_solar_active_signal",
+      "importance": 0.00258
+    }
+  ],
+  "model_file": "models\\best_model.joblib",
+  "official_wape_floor": {
+    "wape": 0.07,
+    "wape_pct": 7.0,
+    "note": "Data Guide p. 14: some test (cons_code, pstng_date_new) keys repeat with different hidden values, so even a perfect model scores about 0.07 (7%) WAPE."
+  }
+}
